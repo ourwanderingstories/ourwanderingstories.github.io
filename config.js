@@ -1,0 +1,1 @@
+window.WANDER_CONFIG = {"SUPABASE_URL":"https://ahdzkufdsusonhfdzfob.supabase.co","SUPABASE_PUBLISHABLE_KEY":"sb_publishable_YQT9pFqrOIt1Lhnv-hiRaA_uZbaMHzM","WANDER_ADMIN_UID":"4a56dfbd-ba70-44e0-a52e-bbb50d5386f9"};

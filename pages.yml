@@ -1,0 +1,46 @@
+name: Refresh and publish site
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+concurrency:
+  group: pages
+  cancel-in-progress: false
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Refresh saved public stories on demand
+        if: github.event_name == 'workflow_dispatch'
+        run: |
+          node refresh-backup.mjs
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A -- stories-backup.json 'photo-*'
+          if ! git diff --cached --quiet; then
+            git commit -m "Refresh published travel memories"
+            git push origin HEAD:main
+          fi
+      - uses: actions/configure-pages@v5
+      - name: Prepare static website
+        run: |
+          mkdir _site
+          cp index.html styles.css app.js config.js supabase.js story-content.js engagement.js stories-backup.json _site/
+          find . -maxdepth 1 -name 'photo-*' -type f -exec cp {} _site/ \;
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+      - name: Publish on GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Wander Notes — two people who love to travel, capturing places, little moments and memories worth keeping.">
+<title>Wander Notes — A Travel Diary</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="top"><a class="brand" href="#">wander notes<span>.</span></a><nav><a href="#journeys">Journeys</a><a href="#about">About</a><button id="adminOpen" class="outline">Admin sign in</button></nav></header>
+<div class="backup-notice hidden" id="backupNotice" role="status"><span id="backupMessage"></span><button type="button" class="outline small" id="retryLive">Try live diary again</button></div>
+<main id="homePage">
+<section class="hero"><div class="heroShade"></div><div class="heroText"><p class="eyebrow">A JOURNAL OF PLACES & MOMENTS</p><h1>The world is<br>our storybook.</h1><p>Two people who love to travel, capturing the places, little moments, and memories we want to remember forever.</p><a class="lightBtn" href="#journeys">Explore our journeys</a></div></section>
+<section class="intro" id="about"><p class="eyebrow">WELCOME, FELLOW WANDERER</p><h2>Every place leaves a little story.</h2><p>This is our corner of the world to collect travel memories, photographs, favourite discoveries and the little details that make each journey unforgettable.</p></section>
+<section class="journeys" id="journeys">
+<div class="sectionHead"><div><p class="eyebrow">THE COLLECTION</p><h2>Our journeys</h2></div><span id="count" aria-live="polite">Loading journeys…</span></div>
+<div class="filters"><label>Search<input id="search" type="search" placeholder="Search journeys…"></label><label>Category<select id="categoryFilter"><option value="">All categories</option></select></label><label>Location<select id="locationFilter"><option value="">All locations</option></select></label></div>
+<div id="grid" class="grid" aria-live="polite"><div class="loading">Loading travel stories…</div></div>
+</section>
+</main>
+<main id="articlePage" class="story-page hidden" aria-labelledby="readTitle">
+  <div class="story-nav"><a class="back-link" href="#journeys"><span aria-hidden="true">‹</span> All journeys</a><button type="button" class="outline hidden" id="readEdit">Edit story</button></div>
+  <article id="storyArticle" class="story-article">
+    <header class="story-heading"><p id="readMeta" class="eyebrow story-meta"></p><h1 id="readTitle" tabindex="-1"></h1></header>
+    <div id="storyReactions" class="story-reactions hidden" aria-label="Story reactions">
+      <button type="button" class="reaction-button" id="storyLike" aria-pressed="false" disabled><span id="likeHeart" class="heart" aria-hidden="true">♡</span><span id="likeLabel">Like</span><span id="likeCount" class="reaction-count">—</span></button>
+      <button type="button" class="reaction-button" id="jumpComments"><span aria-hidden="true">☷</span><span>Comments</span><span id="commentCount" class="reaction-count">—</span></button>
+      <p id="likeMessage" class="reaction-status" role="status"></p>
+    </div>
+    <figure id="readCover" class="story-cover hidden"><img id="readPhoto" alt=""></figure>
+    <div id="readStory" class="story-body"></div>
+  </article>
+  <section id="storyComments" class="story-comments hidden" aria-labelledby="commentsHeading">
+    <h2 id="commentsHeading" tabindex="-1">Join the conversation</h2>
+    <p class="comments-intro">Have a thought about this journey? Leave a note below.</p>
+    <form id="commentForm" class="comment-form">
+      <label>Your name (optional)<input id="commentName" maxlength="60" autocomplete="nickname" placeholder="Guest"></label>
+      <label>Your comment<textarea id="commentBody" rows="4" maxlength="1500" required placeholder="Share your thoughts…"></textarea></label>
+      <div class="comment-trap" aria-hidden="true"><label>Leave this field empty<input id="commentWebsite" tabindex="-1" autocomplete="off"></label></div>
+      <p class="comment-note">Comments appear after administrator approval. No account is required.</p>
+      <button id="postComment" type="submit" class="solid">Submit comment</button>
+      <p id="commentMessage" class="message" role="status"></p>
+    </form>
+    <div class="comment-list-heading"><h3>Reader comments</h3><button id="refreshComments" type="button" class="text-button">Refresh</button></div>
+    <div id="commentList" class="comment-list" aria-live="polite"></div>
+    <button id="moreComments" type="button" class="outline hidden">Load more comments</button>
+  </section>
+  <div class="story-end"><a class="outline" href="#journeys">Back to all journeys</a></div>
+</main>
+<footer><span class="brand">wander notes<span>.</span></span><p>Until the next adventure. ♡</p></footer>
+<dialog id="loginModal" class="dialog"><button class="close" data-close aria-label="Close sign in">×</button><p class="eyebrow">PRIVATE AREA</p><h2>Welcome back</h2><p class="sub">Sign in to add and manage your travel memories.</p><form id="loginForm"><label>Email<input id="email" type="email" required autocomplete="username"></label><label>Password<input id="password" type="password" required autocomplete="current-password"></label><button class="solid" type="submit">Sign in</button><p id="loginMsg" class="message" role="status"></p></form></dialog>
+<dialog id="editorModal" class="dialog editor-dialog wide"><button class="close" data-close aria-label="Close editor">×</button><p class="eyebrow">YOUR JOURNAL</p><h2 id="editorHeading">Add a journey</h2><form id="tripForm">
+<input type="hidden" id="tripId"><label>Journey title<input id="title" maxlength="200" required placeholder="A week among the temples"></label>
+<div class="two"><label>Destination<input id="destination" maxlength="160" required placeholder="Kyoto"></label><label>Location (country or region)<input id="location" maxlength="160" required placeholder="Japan"></label></div>
+<div class="two"><label>Category<input id="category" list="categories" maxlength="80" required placeholder="Nature"><datalist id="categories"><option>Nature</option><option>City breaks</option><option>Culture & history</option><option>Road trips</option><option>Adventure</option><option>Food</option><option>Family trips</option></datalist></label><label>Date<input id="tripDate" type="date"></label></div>
+<label>Cover photograph<input id="photoFile" type="file" accept="image/jpeg,image/png,image/webp,image/gif"><small>JPG, PNG, WebP or GIF, up to 10 MB. Uploaded photos are public.</small></label>
+<img id="photoPreview" class="preview hidden" alt="Selected cover photo"><label class="photoOption"><input id="removePhoto" type="checkbox"> Remove existing cover photo</label>
+<label>Or paste a photo URL (optional)<input id="photo" type="url" placeholder="https://…"></label>
+<section class="story-editor" aria-labelledby="storyEditorHeading">
+  <div class="story-editor-heading"><div><h3 id="storyEditorHeading">Your story</h3><p>Write your paragraphs, then use <strong>Add photo</strong> between them. Add a caption if you like.</p></div></div>
+  <div id="storyBlocks" class="story-blocks"></div>
+  <p class="editor-tip">To insert a photo in the middle of a paragraph, place your cursor there and choose “Photo at cursor”.</p>
+</section>
+<p class="publish-note">Publishing makes your story and photographs visible to everyone.</p><button class="solid" type="submit">Publish journey</button><p id="saveMsg" class="message" role="status"></p>
+</form></dialog>
+
+<dialog id="moderationModal" class="dialog wide moderation-dialog" aria-labelledby="moderationTitle">
+  <button class="close" data-close aria-label="Close comments manager">×</button>
+  <h2 id="moderationTitle">Manage comments</h2>
+  <p class="sub">Review reader comments before they appear on your stories.</p>
+  <div class="moderation-toolbar"><label>Show<select id="moderationFilter"><option value="pending">Awaiting approval</option><option value="approved">Published</option><option value="all">All comments</option></select></label><button id="refreshModeration" class="outline" type="button">Refresh</button></div>
+  <p id="moderationMessage" class="message" role="status"></p>
+  <div id="moderationList" class="comment-list"></div>
+  <button id="moreModeration" class="outline hidden" type="button">Load more comments</button>
+</dialog>
+<div id="adminBar" class="adminBar hidden"><span>Signed in as administrator</span><div><button id="addTrip" class="solid small">+ Add journey</button><button id="manageComments" class="outline small">Comments</button><button id="logout" class="outline small">Sign out</button></div></div>
+<div id="toast" role="status" class="toast hidden"></div>
+<script src="supabase.js" defer></script><script src="config.js" defer></script><script src="story-content.js" defer></script><script src="engagement.js" defer></script><script src="app.js" defer></script>
+</body></html>
